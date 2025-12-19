@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: black;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Add padding to containers */
+.container {
+  padding: 16px;
+  background-color: white;
+  text-align: center;
+}
+
+/* Full-width input fields */
+input[type=text], input[type=password] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  display: inline-block;
+  border: none;
+  background: #fff0fb;
+}
+
+input[type=text]:focus, input[type=password]:focus {
+  background-color: #ddd;
+  outline: none;
+}
+
+/* Overwrite default styles of hr */
+hr {
+  border: 1px solid #e484ea;
+  margin-bottom: 25px;
+}
+
+/* Set a style for the submit button */
+.registerbtn {
+  background-color: #780178;
+  color: white;
+  padding: 16px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  opacity: 0.9;
+}
+
+.registerbtn:hover {
+  opacity: 1;
+}
+
+/* Add a blue text color to links */
+a {
+  color: dodgerblue;
+}
+
+
+</style>
+</head>
+<body>
+
+<form action="/action_page.php">
+  <div class="container">
+    <h1>COURSE INCLUDES EXPERIMENTS</h1>
+
+    <hr>
+
+    
+    <label for="course_code"><b>Course Code</b></label>
+    <select name="course_code" id="course_code" required></select>
+    <span id="cspan"><b></b></span> <br>
+    <label for="experiment_number"><b>Experiment number</b></label>
+    <select name="experiment_number" id="experiment_number" required></select>
+    <span id="espan"><b></b></span><br>
+   
+    <button type="button" class="registerbtn" id="regr">Add </button>
+    <div name="inshow" id="inshow" ng-bind-html="inshow"></div>
+
+
+  </div>
+  
+</form>
+<script>
+  $(document).ready(function()
+  {
+    loadincludes();
+    loadcourseids();
+    loadexperinmentids();
+    function loadcourseids()
+    {
+      $.ajax({
+        url: 'http://127.0.0.1:5000/getcourseids',
+        type: 'POST',
+        success: function(data){
+          //alert(data);
+          $('#course_code').html(data);
+        }
+       });
+    }
+    function loadexperinmentids()
+    {
+      $.ajax({
+        url: 'http://127.0.0.1:5000/getexperimentids',
+        type: 'POST',
+        success: function(data){
+          //alert(data);
+          $('#experiment_number').html(data);
+        }
+       });
+    }
+    $("#course_code").click(function(data){
+      lsid=$("#course_code").val()
+      $.ajax({
+        
+        url: 'http://127.0.0.1:5000/getcoursedetails',
+        type: 'POST',
+        data:{course_code:course_code},
+        success: function(data){
+          //alert(data);
+          $('#cspan').html(data);
+        }
+       });
+
+    });
+    $("#experiment_number").click(function(data){
+      experiment_number=$("#experiment_number").val()
+      $.ajax({
+        url: 'http://127.0.0.1:5000/getexperimentdetails',
+        type: 'POST',
+        data:{experiment_number:experiment_number},
+        success: function(data){
+          //alert(data);
+          $('#espan').html(data);
+        }
+       });
+
+    });
+    function loadincludes(){
+      $.ajax({
+        url:'http://127.0.0.1:5000/inshow',
+        type:'POST',
+        success:function(data){
+          $('#inshow').html(data);
+        }
+      });
+    }
+
+
+  
+
+    $("#regr").click(function(){
+      var course_code = $('#course_code').val();
+      var experiment_number = $('#experiment_number').val();
+       $.ajax({
+        url: 'http://127.0.0.1:5000/cinclude',
+        type: 'POST',
+        data: {course_code:course_code,experiment_number:experiment_number},
+        success: function(data){
+          if(data == "success"){
+            alert(' Added Successfully');
+            loadsupervisor();
+          }else{
+            alert('Failed to add ');
+          }
+        },
+          error: function(xhr, status, error) {
+          console.error(xhr.responseText);
+          alert('An error occurred while processing your request. Please try again.');
+        }
+      });
+    });
+  
+
+  });
+</script>
+
+</body>
+</html>

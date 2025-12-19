@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: black;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Add padding to containers */
+.container {
+  padding: 16px;
+  background-color: white;
+}
+
+/* Full-width input fields */
+input[type=text], input[type=password] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  display: inline-block;
+  border: none;
+  background: #fff0fb;
+}
+
+input[type=text]:focus, input[type=password]:focus {
+  background-color: #ddd;
+  outline: none;
+}
+
+/* Overwrite default styles of hr */
+hr {
+  border: 1px solid #e484ea;
+  margin-bottom: 25px;
+}
+
+/* Set a style for the submit button */
+.registerbtn {
+  background-color: #780178;
+  color: white;
+  padding: 16px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  opacity: 0.9;
+}
+
+.registerbtn:hover {
+  opacity: 1;
+}
+
+/* Add a blue text color to links */
+a {
+  color: dodgerblue;
+}
+
+
+</style>
+</head>
+<body>
+
+<form action="/action_page.php">
+  <div class="container">
+    <h1>REGISTRATION</h1>
+
+    <hr>
+
+    <label for="name"><b>Student name</b></label>
+    <input type="text" placeholder="Enter student name" name="name" id="name" required>
+    <label for="student_id"><b>student id</b></label>
+    <input type="text" placeholder="Enter student id" name="student_id" id="student_id" required>
+    <label for="phone_number"><b>phonenumber</b></label>
+    <input type="text" placeholder="Enter phone number" name="phone_number" id="phone_number" required>
+    <label for="email_id"><b>Email id</b></label>
+    <input type="text" placeholder="Enter email id" name="email_id" id="email_id" required>
+    <label for="department"><b>department</b></label>
+    <input type="text" placeholder="Enter department" name="department" id="department" required>
+
+
+    <label for="password"><b>Password</b></label>
+    <input type="password" placeholder="Enter Password" name="password" id="password" required>
+
+   
+
+
+    <button type="button" class="registerbtn" id="regr">Register</button>
+  </div>
+  
+  <div class="container signin">
+    <p>Already have an account? <a href='http://127.0.0.1:5000/student'>Sign in</a>.</p>
+  </div>
+</form>
+<script>
+
+  $(document).ready(function() {
+
+    $("#regr").click(function(){
+      var password = $('#password').val();
+      var name = $('#name').val();
+      var student_id = $('#student_id').val();
+      var phone_number = $('#phone_number').val();
+      var email_id = $('#email_id').val();
+      var department = $('#department').val();
+       $.ajax({
+        url: 'http://127.0.0.1:5000/register',
+        type: 'POST',
+        data: {password:password,name:name,student_id:student_id,phone_number:phone_number,email_id:email_id,department:department},
+        success: function(data){
+          if(data == "success"){
+            window.location.href = 'http://127.0.0.1:5000/student';
+          }else{
+            alert('Invalid Username or Password');
+          }
+        },
+          error: function(xhr, status, error) {
+          console.error(xhr.responseText);
+          alert('An error occurred while processing your request. Please try again.');
+        }
+      });
+    });
+  
+
+  });
+</script>
+</body>
+</html>

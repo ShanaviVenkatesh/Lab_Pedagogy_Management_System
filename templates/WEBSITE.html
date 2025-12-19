@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB PEDAGOGY</title>
+    <style>
+         #background-video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1;
+}
+html {
+    background-image: url("/static/abc.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0; /* Remove default body margin */
+}
+
+
+.full-page
+{
+    height: 100vh;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    position: absolute;
+}
+.sub-page
+{
+    width: 1266px;
+    height: 559px;
+    position: absolute;
+    background-size: cover;
+    background-position: center;
+    left: 50px;
+    top: 50px;
+     
+}
+.navigation-bar
+{
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    padding-left: 80px;
+    padding-right: 30px;
+    padding-top: 50px;
+}
+.logo
+{
+    position: fixed;
+    margin-top: 10px;
+}
+.logo a
+{
+    text-decoration: none;
+    color: black;
+    font-size: 50px;
+}
+nav
+{
+    flex: 1;
+    position: fixed;
+    right: 0;
+}
+nav ul 
+{
+    display: inline-block;
+    list-style: none;
+}
+nav ul li
+{
+    display: inline-block;
+    margin-right: 90px;
+    margin-top: 17px;
+}
+nav ul li a
+{
+    text-decoration: double;
+    font-size: 30px;
+    color: black;
+    font-family: sans-serif;
+}
+nav ul li a:hover
+{
+    color: black;
+}
+.row
+{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+.col-1
+{
+    flex-basis: 50%;
+    min-width: 300px;
+}
+.form-box
+{
+    width: 300px;
+	height: 400px;
+	position: relative;;
+    top: 50px;
+    left: 120px;
+	background: rgba(0,0,0,0.6);
+}
+.form a {
+    color: rgb(228, 163, 245);
+}
+
+.main-heading
+{
+    color: rgb(228, 163, 245);
+    padding-bottom: 20px;
+}
+.form
+{
+	position: relative;
+	margin: 0 auto 100px;
+	padding: 45px;
+    text-align: center;
+}
+.form input
+{
+	font-family: sans-serif;
+	outline: none;
+    border: none;
+    border-bottom: 1px solid black;
+	width: 100%;
+	margin: 0 0 15px;
+	padding: 15px;
+	font-size: 14px;
+}
+.form button
+{
+	font-family: sans-serif;
+	width: 100%;
+    color: white;
+	font-size: 14px;
+	cursor: pointer;
+	padding: 15px;
+    border: none;
+    background: rgb(228, 163, 245);
+}
+@media screen and (max-width: 300px) {
+  span.psw {
+     display: block;
+     float: none;
+  }
+  .cancelbt {
+     width: 100%;
+  }
+}
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 50px;
+        }
+
+        h1 {
+            color: #080808;
+            text-align: center;
+        }
+
+        #navigation {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        #navigation a {
+            text-decoration: none;
+            color: #080808;
+            margin: 0 20px;
+        }
+
+        #options {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    align-items: center; /* This aligns children (buttons) in the center horizontally */
+    width: 100%; /* Ensure that #options takes full width of its parent */
+}
+
+        button {
+            font-size: 18px;
+            margin: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #ea01ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+            width: 200px;
+        }
+
+        button img {
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="full-page">
+    <h1>LAB PEDAGOGY</h1>
+
+    <div id="navigation">
+        <div id="left-navigation">
+            <a href="http://127.0.0.1:5000/about">About</a>
+            <a href="http://127.0.0.1:5000/photo">Photo</a>
+            <a href="http://127.0.0.1:5000/contact">Contact</a>
+        </div>
+    </div>
+
+    <div id="options">
+        <button onclick="redirectTo('http://127.0.0.1:5000/admin')">
+            <img src="/static/IMGadmin.jpeg" alt="" width="24" height="24">
+            ADMIN
+        </button>
+        
+
+        <button onclick="redirectTo('http://127.0.0.1:5000/instructor')">
+            <img src="/static/IMGinstructor.jpeg" alt="" width="24" height="24">
+            Instructor
+        </button>
+
+        <button onclick="redirectTo('http://127.0.0.1:5000/student')">
+            <img src="/static/IMGstudent.jpeg" alt="" width="24" height="24">
+            Student
+        </button>
+    </div>
+    </div>
+    <script>
+        function redirectTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LAB PEDAGOGY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+   <style>
+    
+    
+body {
+        overflow: hidden; 
+        background-color:rgb(228, 163, 245) ;
+    }
+
+.full-page
+{
+    height: 100vh;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    position: absolute;
+}
+.sub-page
+{
+    width: 1266px;
+    height: 559px;
+    position: absolute;
+    background-size: cover;
+    background-position: center;
+    left: 50px;
+    top: 50px;
+     
+}
+.navigation-bar
+{
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    padding-left: 80px;
+    padding-right: 30px;
+    padding-top: 50px;
+}
+.logo
+{
+    position: fixed;
+    margin-top: 10px;
+}
+.logo a
+{
+    text-decoration: none;
+    color: black;
+    font-size: 50px;
+}
+nav
+{
+    flex: 1;
+    position: fixed;
+    right: 0;
+}
+nav ul 
+{
+    display: inline-block;
+    list-style: none;
+}
+nav ul li
+{
+    display: inline-block;
+    margin-right: 90px;
+    margin-top: 17px;
+}
+nav ul li a
+{
+    text-decoration: double;
+    font-size: 30px;
+    color: black;
+    font-family: sans-serif;
+}
+nav ul li a:hover
+{
+    color: black;
+}
+.row
+{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+.col-1
+{
+    flex-basis: 50%;
+    min-width: 300px;
+}
+.form-box
+{
+    width: 300px;
+	height: 400px;
+	position: relative;;
+    top: 50px;
+    left: 120px;
+	background: rgba(0,0,0,0.6);
+}
+.form a {
+    color: rgb(228, 163, 245);
+}
+
+.main-heading
+{
+    color: rgb(228, 163, 245);
+    padding-bottom: 20px;
+}
+.form
+{
+	position: relative;
+	margin: 0 auto 100px;
+	padding: 45px;
+    text-align: center;
+}
+.form input
+{
+	font-family: sans-serif;
+	outline: none;
+    border: none;
+    border-bottom: 1px solid black;
+	width: 100%;
+	margin: 0 0 15px;
+	padding: 15px;
+	font-size: 14px;
+}
+.form button
+{
+	font-family: sans-serif;
+	width: 100%;
+    color: white;
+	font-size: 14px;
+	cursor: pointer;
+	padding: 15px;
+    border: none;
+    background: rgb(228, 163, 245);
+}
+@media screen and (max-width: 300px) {
+  span.psw {
+     display: block;
+     float: none;
+  }
+  .cancelbt {
+     width: 100%;
+  }
+}
+   </style>
+
+</head>
+
+<body>
+    <div class="full-page">
+        
+    
+        <div id="id01" class="modal" style="display:none;"> <!-- Initially hidden -->
+            <!-- Modal content -->
+            <form class="modal-content animate" action="/action_page.php" method="post">
+                <div class="imgcontainer">
+                    <span onclick="document.getElementById('id01').style.display='none'" class="close" title="Close Modal">&times;</span>
+                    <img src="img_avatar2.png" alt="Avatar" class="avatar">
+                </div>
+    
+                <div class="container" style="background-color:#f1f1f1">
+                    <button type="button" onclick="document.getElementById('id01').style.display='none'" class="cancelbt">Cancel</button>
+                </div>
+            </form>
+        </div>
+    
+        <div class="sub-page">
+            <div class="navigation-bar">
+                <div class="logo">
+                    <a>Lab Pedagogy</a>
+                </div>
+            </div>
+            
+        </div>
+        <label for="instructor_id"><b></b></label>
+        <input type="text" placeholder="Enter instructor id" name="instructorid" id="instructorid" required>
+        <button id="isend-otp">Send OTP</button>
+        <input type="text" id="otp" placeholder="Enter OTP" style="display:none;">
+        <input type="password" id="new-password" placeholder="New Password" style="display:none;">
+        <button id="reset-password" style="display:none;">Reset Password</button>
+        <a href="http://127.0.0.1:5000/instructor">BACK</a>
+    </div>
+    
+
+<script>
+    $(document).ready(function() {
+  
+        $(document).on('click', '#isend-otp', function() {
+            var instructorId = $('#instructorid').val();
+            $.ajax({
+                url: '/isend-otp',
+                type: 'POST',
+                data: { instructor_id: instructorId },
+                success: function(response) {
+                    alert('OTP sent to your registered email.');
+                    $('#otp').show();
+                    $('#new-password').show();
+                    $('#reset-password').show();
+                }
+            });
+        });
+    });
+        $(document).on('click', '#reset-password', function() {
+    var instructoId = $('#instructorid').val();
+    var otp = $('#otp').val();
+    var newPassword = $('#new-password').val();
+    $.ajax({
+        url: '/ireset_password',
+        type: 'POST',
+        data: { instructorid: instructoId, otp: otp, new_password: newPassword },
+        success: function(response) {
+            alert(response);
+            if(response === 'Password reset successfully') {
+                $('#reset-password-modal').hide();
+            }
+        }
+    });
+});
+    </script>
+</body>
+</html>
+

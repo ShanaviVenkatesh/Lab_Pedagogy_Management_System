@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: black;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Add padding to containers */
+.container {
+  padding: 16px;
+  background-color: white;
+  text-align: center;
+}
+
+/* Full-width input fields */
+input[type=text], input[type=password] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  display: inline-block;
+  border: none;
+  background: #fff0fb;
+}
+
+input[type=text]:focus, input[type=password]:focus {
+  background-color: #ddd;
+  outline: none;
+}
+
+/* Overwrite default styles of hr */
+hr {
+  border: 1px solid #e484ea;
+  margin-bottom: 25px;
+}
+
+/* Set a style for the submit button */
+.registerbtn {
+  background-color: #780178;
+  color: white;
+  padding: 16px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  opacity: 0.9;
+}
+
+.registerbtn:hover {
+  opacity: 1;
+}
+
+/* Add a blue text color to links */
+a {
+  color: dodgerblue;
+}
+
+
+</style>
+</head>
+<body>
+
+<form action="/action_page.php">
+  <div class="container">
+    <h1>COURSE</h1>
+
+    <hr>
+
+    <label for="course_name"><b>Course Name</b></label>
+    <input type="text" placeholder="Enter course name" name="course_name" id="course_name" required>
+    <label for="course_code"><b>Course Code</b></label>
+    <input type="text" placeholder="Enter Course Code" name="course_code" id="course_code" required>
+   
+    <button type="button" class="registerbtn" id="regr">Add Course</button>
+    <div name="cshow" id="cshow" ng-bind-html="cshow"></div>
+
+
+  </div>
+  
+</form>
+<script>
+  $(document).ready(function()
+  {
+    loadcourse();
+    function loadcourse(){
+      $.ajax({
+        url:'http://127.0.0.1:5000/cshow',
+        type:'POST',
+        success:function(data){
+          $('#cshow').html(data);
+        }
+      });
+    }
+  });
+</script>
+<script>
+
+  $(document).ready(function() {
+
+    $("#regr").click(function(){
+      var course_name = $('#course_name').val();
+      var course_code = $('#course_code').val();
+       $.ajax({
+        url: 'http://127.0.0.1:5000/addcourse',
+        type: 'POST',
+        data: {course_name:course_name,course_code:course_code},
+        success: function(data){
+          if(data == "success"){
+            alert('Course Added Successfully');
+          }else{
+            alert('Failed to add course');
+          }
+        },
+          error: function(xhr, status, error) {
+          console.error(xhr.responseText);
+          alert('An error occurred while processing your request. Please try again.');
+        }
+      });
+    });
+  
+
+  });
+</script>
+
+</body>
+</html>

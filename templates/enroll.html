@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: black;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Add padding to containers */
+.container {
+  padding: 16px;
+  background-color: white;
+}
+
+/* Full-width input fields */
+input[type=text], input[type=password] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  display: inline-block;
+  border: none;
+  background: #fff0fb;
+}
+
+input[type=text]:focus, input[type=password]:focus {
+  background-color: #ddd;
+  outline: none;
+}
+
+/* Overwrite default styles of hr */
+hr {
+  border: 1px solid #e484ea;
+  margin-bottom: 25px;
+}
+
+/* Set a style for the submit button */
+.registerbtn {
+  background-color: #780178;
+  color: white;
+  padding: 16px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  opacity: 0.9;
+}
+
+.registerbtn:hover {
+  opacity: 1;
+}
+
+/* Add a blue text color to links */
+a {
+  color: dodgerblue;
+}
+
+
+</style>
+</head>
+<body>
+
+<form action="/action_page.php">
+  <div class="container">
+    <h1>ENROLL TO COURSE</h1>
+
+    <hr>
+
+    
+    <label for="course_code"><b>Course Code</b></label>
+    <select name="course_code" id="course_code" required></select>
+    <span id="cspan"><b></b></span> <br>
+   
+
+
+    <button type="button" class="registerbtn" id="regr">ENROLL</button>
+  </div>
+  
+  
+</form>
+<script>
+
+  $(document).ready(function()
+  {
+    loadteaches();
+    loadcourseids();
+    loadinstructorids();
+    function loadcourseids()
+    {
+      $.ajax({
+        url: 'http://127.0.0.1:5000/getcourseids',
+        type: 'POST',
+        success: function(data){
+          //alert(data);
+          $('#course_code').html(data);
+        }
+       });
+    }
+    function loadinstructorids()
+    {
+      $.ajax({
+        url: 'http://127.0.0.1:5000/getinstructorids',
+        type: 'POST',
+        success: function(data){
+          //alert(data);
+          $('#instructor_id').html(data);
+        }
+       });
+    }
+    $("#course_code").click(function(data){
+      lsid=$("#course_code").val()
+      $.ajax({
+        
+        url: 'http://127.0.0.1:5000/getcoursedetails',
+        type: 'POST',
+        data:{course_code:course_code},
+        success: function(data){
+          //alert(data);
+          $('#cspan').html(data);
+        }
+       });
+
+    });
+    $("#instructor_id").click(function(data){
+      instructor_id=$("#instructor_id").val()
+      $.ajax({
+        url: 'http://127.0.0.1:5000/getinstructordetails',
+        type: 'POST',
+        data:{instructor_id:instructor_id},
+        success: function(data){
+          //alert(data);
+          $('#ispan').html(data);
+        }
+       });
+
+    });
+    function loadteaches(){
+      $.ajax({
+        url:'http://127.0.0.1:5000/tshow',
+        type:'POST',
+        success:function(data){
+          $('#tshow').html(data);
+        }
+      });
+    }
+
+
+  
+
+  
+
+  });
+
+
+  $(document).ready(function() {
+
+    $("#regr").click(function(){
+      
+      //var student_id = $('#student_id').val();
+      var course_code = $('#course_code').val();
+      
+       $.ajax({
+        url: 'http://127.0.0.1:5000/enroll',
+        type: 'POST',
+        data: {course_code:course_code},
+        success: function(data){
+          if(data == "success"){
+            alert('Enrolled successfuly')
+            window.location.href = 'http://127.0.0.1:5000/spage';
+            loadins();
+          }else{
+            alert('Failed');
+          }
+        },
+          error: function(xhr, status, error) {
+          console.error(xhr.responseText);
+          alert('An error occurred while processing your request. Please try again.');
+        }
+      });
+    });
+  
+
+  });
+  $(document).ready(function() {
+        loadstudentinfo();
+        function loadstudentinfo()
+        {
+            $.ajax({
+          url: 'http://127.0.0.1:5000/getsinfo',
+          type: 'POST',
+          data: {uname:''},
+          success: function(data){
+            $("#sinfo").html(data);
+          }
+        });
+
+        }
+      });
+</script>
+</body>
+</html>

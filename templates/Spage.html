@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+   
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .sidebar {
+            width: 20%;
+            height: 100vh;
+            background-color: #553377; /* Dark purple */
+            float: left;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 16px;
+            color: #ffffff; /* White text */
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #76458A; /* Light purple on hover */
+        }
+
+        .content {
+            margin-left: 20%;
+            padding: 1px 16px;
+            height: 100vh; /* Adjust as needed */
+        }
+
+        .profile {
+            padding: 20px;
+            background-color: #ffffff; /* White background for profile section */
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .profile img {
+            width: 100px; /* Adjust as needed */
+            height: 100px; /* Adjust as needed */
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    
+
+<div class="sidebar">
+    <a id="i1">Course Enroll</a>
+    <a id="i2">Lab Session</a>
+    <a id="i3"> Logout</a>
+    <a href=""></a>
+</div>
+
+<div class="content">
+    <div class="profile" id="prof">
+     <p id="sinfo"></p>
+    </div>
+</div>
+
+</body>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script>
+
+    $(document).ready(function() {
+        loadstudentinfo();
+        function loadstudentinfo()
+        {
+            $.ajax({
+          url: 'http://127.0.0.1:5000/getstudentinfo',
+          type: 'POST',
+          data: {uname:''},
+          success: function(data){
+            $("#sinfo").html(data);
+          }
+        });
+
+        }
+  
+      $('#i1').click(function(){
+       
+         $.ajax({
+          url: 'http://127.0.0.1:5000/cenroll',
+          type: 'POST',
+          data: {uname:''},
+          success: function(data){
+            $("#prof").html(data);
+          }
+        });
+      });
+
+      $('#i2').click(function(){
+       
+       $.ajax({
+        url: 'http://127.0.0.1:5000/getmylabsessions',
+        type: 'POST',
+        data: {uname:''},
+        success: function(data){
+          $("#prof").html(data);
+        }
+      });
+    });
+
+    $('#i3').click(function() {
+    if (confirm("Are you sure you want to log out?")) {
+        window.location.href = "http://127.0.0.1:5000/student";
+    }
+});
+     
+
+    $('#i4').click(function(){
+       
+        window.location.href="http://127.0.0.1:5000/counsellorlogin";
+      
+    });
+    
+  
+    });
+      
+      </script>
+</html>

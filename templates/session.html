@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: black;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Add padding to containers */
+.container {
+  padding: 16px;
+  background-color: white;
+}
+
+/* Full-width input fields */
+input[type=text], input[type=password],input[type=time] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  display: inline-block;
+  border: none;
+  background: #fff0fb;
+}
+
+input[type=text]:focus, input[type=password]:focus {
+  background-color: #ddd;
+  outline: none;
+}
+
+/* Overwrite default styles of hr */
+hr {
+  border: 1px solid #e484ea;
+  margin-bottom: 25px;
+}
+
+/* Set a style for the submit button */
+.registerbtn {
+  background-color: #780178;
+  color: white;
+  padding: 16px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  opacity: 0.9;
+}
+
+.registerbtn:hover {
+  opacity: 1;
+}
+
+/* Add a blue text color to links */
+a {
+  color: dodgerblue;
+}
+
+
+</style>
+</head>
+<body>
+
+<form action="/action_page.php">
+  <div class="container">
+    <h1>LAB SESSION</h1>
+
+    <hr>
+
+    <label for="lsid"><b>Lab session ID</b></label>
+    <input type="text" placeholder="Lab session ID" name="lsid" id="lsid" required>
+    <br>
+    <label for="day"><b>Day</b></label>
+    <select name="day" id="day" required>
+      <option value="Monday">Monday</option>
+      <option value="Tuesday">Tuesday</option>
+      <option value="Wednesday">Wednesday</option>
+      <option value="Thursday">Thursday</option>
+      <option value="Friday">Friday</option>
+      <option value="Saturday">Saturday</option>
+    </select><br>
+    <label for="time"><b>Time</b></label>
+    <input type="time" placeholder="Enter Time" name="time" id="time" required>
+    <label for="location"><b>Location</b></label>
+    <input type="text" placeholder="Enter Location" name="location" id="location" required>
+    <label for="course_code"><b>Course Code</b></label>
+    <select name="course_code" id="course_code" required></select>
+    <span id="cspan"><b></b></span> <br>
+    <button type="button" class="registerbtn" id="regr">Schedule Lab Session</button>
+    <div name="sshow" id="sshow"></div>
+
+
+  </div>
+  
+</form>
+<script>
+  $(document).ready(function()
+  {
+    loadsession();
+    function loadsession(){
+      $.ajax({
+        url:'http://127.0.0.1:5000/sshow',
+        type:'POST',
+        success:function(data){
+          $('#sshow').html(data);
+        }
+      });
+    }
+ 
+
+
+    $("#regr").click(function(){
+      var lsid = $('#lsid').val();
+   
+      var day = $('#day').val();
+      var time = $('#time').val();
+      var location = $('#location').val();
+      var course_code=$("#course_code").val();
+       $.ajax({
+        url: 'http://127.0.0.1:5000/lsession',
+        type: 'POST',
+        data: {lsid:lsid,day:day,time:time,location:location,course_code:course_code},
+        success: function(data){
+          if(data == "success"){
+            alert(' Added Successfully');
+            loadsession();
+          }else{
+            alert('Failed to add course');
+          }
+        },
+          error: function(xhr, status, error) {
+          console.error(xhr.responseText);
+          alert('An error occurred while processing your request. Please try again.');
+        }
+      });
+    });
+  
+
+  });
+</script>
+<script>
+
+  $(document).ready(function()
+  {
+    loadteaches();
+    loadcourseids();
+    loadinstructorids();
+    function loadcourseids()
+    {
+      $.ajax({
+        url: 'http://127.0.0.1:5000/getcourseids',
+        type: 'POST',
+        success: function(data){
+          //alert(data);
+          $('#course_code').html(data);
+        }
+       });
+    }
+    function loadinstructorids()
+    {
+      $.ajax({
+        url: 'http://127.0.0.1:5000/getinstructorids',
+        type: 'POST',
+        success: function(data){
+          //alert(data);
+          $('#instructor_id').html(data);
+        }
+       });
+    }
+    $("#course_code").click(function(data){
+      lsid=$("#course_code").val()
+      $.ajax({
+        
+        url: 'http://127.0.0.1:5000/getcoursedetails',
+        type: 'POST',
+        data:{course_code:course_code},
+        success: function(data){
+          //alert(data);
+          $('#cspan').html(data);
+        }
+       });
+
+    });
+    $("#instructor_id").click(function(data){
+      instructor_id=$("#instructor_id").val()
+      $.ajax({
+        url: 'http://127.0.0.1:5000/getinstructordetails',
+        type: 'POST',
+        data:{instructor_id:instructor_id},
+        success: function(data){
+          //alert(data);
+          $('#ispan').html(data);
+        }
+       });
+
+    });
+    function loadteaches(){
+      $.ajax({
+        url:'http://127.0.0.1:5000/tshow',
+        type:'POST',
+        success:function(data){
+          $('#tshow').html(data);
+        }
+      });
+    }
+
+
+  
+
+  
+
+  });
+
+
+  
+</script>
+
+
+
+</body>
+</html>
